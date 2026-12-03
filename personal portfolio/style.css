@@ -1,0 +1,292 @@
+/* ==========================================
+   Personal Portfolio - style.css
+   Web Dev I | Lab Assignment 2
+   ========================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* Color Theme (HEX / RGB) */
+:root {
+  --primary: #1e3a5f;          /* deep blue */
+  --accent: #f4a261;           /* warm orange */
+  --light: #f8f9fa;            /* light background */
+  --text: #2b2b2b;
+  --white: rgb(255, 255, 255);
+}
+
+/* Global / Reset Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;   /* smooth scrolling */
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--light);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+/* Header Styles (element + ID selector) */
+header {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 50px 20px 30px;
+}
+
+#main-header h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: var(--accent);
+  font-weight: 300;
+  font-size: 1.1rem;
+}
+
+/* Navigation Styles (sticky header) */
+nav {
+  background-color: var(--primary);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  position: sticky;          /* sticky navigation bar */
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+nav a {
+  display: inline-block;
+  color: var(--white);
+  text-decoration: none;     /* remove underline */
+  padding: 14px 24px;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+  background-color: var(--accent);
+  color: var(--primary);
+}
+
+/* Section / Box Model Styles */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.section {
+  background-color: var(--white);
+  margin: 30px 0;
+  padding: 30px;
+  border: 1px solid #dde3ea;
+  border-left: 6px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.section h2 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* About Section */
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 20px;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 4px solid var(--accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);   /* image shadow */
+  object-fit: cover;
+}
+
+/* Skills Table Styles */
+.skills-table {
+  width: 90%;
+  margin: 20px auto;         /* centered table */
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.skills-table caption {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 12px 15px;
+  border: 1px solid #ccd3db;
+}
+
+.skills-table th {
+  background-color: var(--primary);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.skills-table tbody tr:nth-child(even) {
+  background-color: #eef2f7;     /* alternating rows */
+}
+
+.skills-table tbody tr:hover {
+  background-color: #fde8d3;
+}
+
+/* Project Cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background-color: var(--light);
+  padding: 20px;
+  border: 1px solid #dde3ea;
+  border-radius: 8px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+/* Button Styles */
+.btn {
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 12px 28px;
+  border: none;
+  border-radius: 25px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn:hover {
+  background-color: var(--accent);
+  color: var(--primary);
+  transform: scale(1.05);
+}
+
+/* Form Styles */
+.contact-form {
+  max-width: 500px;
+  margin: 0 auto;            /* centered form */
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  font-weight: 500;
+  margin: 12px 0 4px;
+  color: var(--primary);
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #b8c1cc;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 5px rgba(244, 162, 97, 0.6);
+}
+
+.contact-form .btn {
+  margin-top: 20px;
+  align-self: flex-start;
+}
+
+/* Separator (hr) */
+hr {
+  border: none;
+  border-top: 3px dashed var(--accent);
+  width: 60%;
+  margin: 10px auto;
+}
+
+/* Footer Styles */
+footer {
+  background-color: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/* Back to Top Button (position: fixed) */
+.back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 46px;
+  height: 46px;
+  line-height: 46px;
+  text-align: center;
+  background-color: var(--accent);
+  color: var(--primary);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .about-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  nav a {
+    padding: 10px 14px;
+  }
+  .skills-table {
+    width: 100%;
+    font-size: 0.85rem;
+  }
+  #main-header h1 {
+    font-size: 2rem;
+  }
+}
